@@ -1,0 +1,91 @@
+name: Agent Task
+description: A task issued by the Team Lead or System Architect to an implementation agent.
+title: "[Task] "
+labels: ["status:ready"]
+assignees: []
+
+body:
+  - type: dropdown
+    id: agent-type
+    attributes:
+      label: Target Agent
+      description: Which agent type should pick this up?
+      options:
+        - implementer
+        - qa
+        - architect
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      placeholder: "e.g. ASAP, Next Week, 2026-03-08"
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What is the goal of this task? One clear paragraph.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: |
+        Relevant background — existing file paths, related issues, architectural decisions already made.
+      placeholder: |
+        - Relevant files: `backend/app/services/...`
+        - Related issue: #
+        - Decisions already made: ...
+
+  - type: textarea
+    id: task-prompt
+    attributes:
+      label: Code-Ready Prompt
+      description: The exact implementation instructions for the agent. Be specific and self-contained.
+      placeholder: |
+        **Task:**
+        1. Create `backend/app/...`
+           - ...
+        2. Modify `backend/app/...`
+           - ...
+
+        **Constraints:**
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: definition-of-done
+    attributes:
+      label: Definition of Done
+      description: Checklist the agent must satisfy before closing this issue.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open Questions
+      description: Anything the System Architect is still undecided on. Agent should not block on these — note assumptions made.
+      placeholder: |
+        - Q: ...
+          A: (agent fills this in)
